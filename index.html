@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#ffb6d9,#ffd6e8);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+}
+
+#gift{
+    cursor:pointer;
+    text-align:center;
+    transition:.5s;
+}
+
+.box{
+    width:180px;
+    height:140px;
+    background:#ff5ca8;
+    position:relative;
+    border-radius:10px;
+    margin:auto;
+}
+
+.ribbon-v{
+    width:25px;
+    height:140px;
+    background:white;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.ribbon-h{
+    width:180px;
+    height:25px;
+    background:white;
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.lid{
+    width:200px;
+    height:35px;
+    background:#ff479c;
+    position:absolute;
+    top:-30px;
+    left:-10px;
+    border-radius:10px;
+    transition:1s;
+}
+
+#gift p{
+    margin-top:20px;
+    color:#fff;
+    font-size:18px;
+}
+
+#letter{
+    display:none;
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,.15);
+    text-align:center;
+    color:#444;
+}
+
+#typing{
+    white-space:pre-line;
+    line-height:1.8;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4f9d;
+    animation:float 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-400px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="gift">
+    <div class="box">
+        <div class="lid" id="lid"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+    <p>🎁 Klik hadiahnya</p>
+</div>
+
+<div id="letter">
+    <h2>Untuk Kamu ❤️</h2>
+    <br>
+    <div id="typing"></div>
+</div>
+
+<script>
+
+const message =
+`Hai.
+
+Aku cuma mau ngasih sesuatu yang mungkin sederhana.
+
+Aku nggak tau kedepannya bakal gimana,
+tapi aku seneng pernah kenal kamu.
+
+Terima kasih udah hadir,
+terima kasih udah bertahan sejauh ini.
+
+Semoga hari-hari kamu selalu baik.
+
+❤️`:
+
+document.getElementById("gift").onclick = ()=>{
+
+    document.getElementById("lid").style.transform =
+    "translateY(-80px) rotate(-15deg)";
+
+    setTimeout(()=>{
+        document.getElementById("gift").style.display="none";
+        document.getElementById("letter").style.display="block";
+
+        let i=0;
+
+        const typing=setInterval(()=>{
+            document.getElementById("typing").innerHTML += message.charAt(i);
+            i++;
+
+            if(i>=message.length){
+                clearInterval(typing);
+            }
+        },40);
+
+    },1000);
+
+};
+
+setInterval(()=>{
+
+    let heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+    heart.className="heart";
+
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.bottom="0px";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+
+},300);
+
+</script>
+
+</body>
+</html>
